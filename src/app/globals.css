@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0a14;
+  --color-panel: #15121f;
+  --color-brand: #e50914;
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-title: title 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-portrait: portrait 1.6s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes portrait { from { opacity: 0; transform: translateY(40px) scale(1.06); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes title { from { opacity: 0; transform: scale(1.35); filter: blur(12px); letter-spacing: 0.2em; } }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-ink); color: #f5f3f7; font-family: var(--font-sans); overflow-x: clip; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
+*::-webkit-scrollbar { width: 4px; height: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 20px; }
+
+.tone-red    { --tone: #b80f2a; }
+.tone-amber  { --tone: #a86508; }
+.tone-blue   { --tone: #0e5a8a; }
+.tone-violet { --tone: #5b2a9d; }
+.tone-green  { --tone: #17784a; }
+.poster { background: radial-gradient(120% 90% at 80% 0%, var(--tone), transparent 70%), linear-gradient(160deg, color-mix(in srgb, var(--tone) 45%, #15121f), #100d18 75%); }
+
+.rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 1rem; scrollbar-width: thin; }
+.rail > * { scroll-snap-align: start; flex: 0 0 auto; }
+
+/* Scroll reveal, progressive enhancement: content stays visible where unsupported. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Standard horizontal scrolling rail */
+.rail {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  /* Hide scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > li {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+/* Project modal scrollbar */
+.project-dialog {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.project-dialog::-webkit-scrollbar {
+  width: 4px;
+}
+
+.project-dialog::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 2px;
+}
+
+.project-dialog::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+}
+
+.project-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
